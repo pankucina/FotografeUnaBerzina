@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="lv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Una Bērziņa — fotogrāfe Jelgavā un visā Zemgalē</title>
+    <meta name="description" content="Fotogrāfe Una Bērziņa Jelgavā: kāzas, pāru, gaidību, ģimenes, individuālās, kristību un bērnu fotosesijas. Izbrauc pa visu Zemgali. Individuālo fotosesiju pakas no 30 minūtēm, pieraksts ar 30 € drošības naudu." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --ink: #1c2420;
+        --ink-soft: #4a554e;
+        --paper: #f1f3f0;
+        --paper-2: #e6eae4;
+        --card: #fbfcfb;
+        --line: #cfd6cd;
+        --deep: #14201a;
+        --deep-2: #1d2e24;
+        --brass: #b07d3c;
+        --brass-bright: #d29a52;
+        --cream-text: #f3efe4;
+        --error: #b23a2e;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ink: #ece9dd;
+          --ink-soft: #b3bcae;
+          --paper: #101713;
+          --paper-2: #161f19;
+          --card: #1a241d;
+          --line: #314036;
+          --error: #e08a7d;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        line-height: 1.6;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      h1, h2, h3, .serif { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.08; }
+      a { color: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--deep) 88%, transparent);
+        backdrop-filter: blur(10px);
+        color: var(--cream-text);
+        border-bottom: 1px solid rgba(243, 239, 228, 0.14);
+      }
+      .nav { display: flex; align-items: center; gap: 18px; padding-top: 12px; padding-bottom: 12px; }
+      .brand { font-family: "Cormorant Garamond", serif; font-size: 1.45rem; font-weight: 600; text-decoration: none; letter-spacing: 0.01em; white-space: nowrap; }
+      .brand span { color: var(--brass-bright); font-style: italic; }
+      .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
+      .nav-links a { text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 8px 12px; border-radius: 999px; opacity: 0.88; }
+      .nav-links a:hover { opacity: 1; background: rgba(243, 239, 228, 0.1); }
+      .nav-cta { background: var(--brass); color: #fff8ec !important; opacity: 1 !important; }
+      .nav-cta:hover { background: var(--brass-bright) !important; }
+      @media (max-width: 880px) {
+        .nav-links a:not(.nav-cta) { display: none; }
+      }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--deep); color: var(--cream-text); overflow: hidden; }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px;
+        align-items: center; padding: 72px 20px 84px;
+      }
+      .hero .place { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-bright); margin: 0 0 22px; }
+      .hero .place::before { content: ""; width: 38px; height: 1px; background: var(--brass-bright); }
+      .hero h1 { font-size: clamp(2.9rem, 7vw, 5.2rem); margin: 0 0 22px; }
+      .hero h1 em { font-style: italic; color: var(--brass-bright); }
+      .hero p.lead { font-size: 1.12rem; line-height: 1.7; color: rgba(243, 239, 228, 0.82); max-width: 34rem; margin: 0 0 34px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        font: inherit; font-weight: 700; font-size: 1rem;
+        padding: 14px 28px; border-radius: 999px; border: 1px solid transparent;
+        cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.2s;
+      }
+      .btn-brass { background: var(--brass); color: #fff8ec; }
+      .btn-brass:hover { background: var(--brass-bright); }
+      .btn-ghost { border-color: rgba(243, 239, 228, 0.4); color: var(--cream-text); background: transparent; }
+      .btn-ghost:hover { border-color: var(--cream-text); }
+      .hero-note { margin-top: 26px; font-size: 0.92rem; color: rgba(243, 239, 228, 0.65); }
+      .hero-note strong { color: var(--cream-text); }
+
+      .hero-art {
+        position: relative; aspect-ratio: 4 / 5; border-radius: 6px;
+        border: 1px solid rgba(210, 154, 82, 0.45);
+        background:
+          repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(243,239,228,0.05) 47px, rgba(243,239,228,0.05) 48px),
+          repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(243,239,228,0.05) 47px, rgba(243,239,228,0.05) 48px),
+          var(--deep-2);
+        display: grid; place-items: center;
+      }
+      .hero-art::before, .hero-art::after {
+        content: ""; position: absolute; width: 26px; height: 26px;
+        border-color: var(--brass-bright); border-style: solid;
+      }
+      .hero-art::before { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+      .hero-art::after { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+      .aperture { width: min(62%, 300px); animation: spin 90s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .hero-art .monogram {
+        position: absolute; font-family: "Cormorant Garamond", serif; font-style: italic;
+        font-size: clamp(3rem, 8vw, 4.6rem); color: var(--cream-text);
+      }
+      .hero-art figcaption {
+        position: absolute; bottom: 26px; left: 0; right: 0; text-align: center;
+        font-size: 0.8rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(243,239,228,0.6);
+      }
+      @media (max-width: 860px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-top: 52px; padding-bottom: 60px; }
+        .hero-art { max-width: 420px; width: 100%; margin: 0 auto; }
+      }
+
+      /* ---------- Sections ---------- */
+      section { padding: 84px 0; }
+      .section-head { max-width: 44rem; margin-bottom: 44px; }
+      .section-head h2 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); margin: 0 0 14px; }
+      .section-head h2 em { font-style: italic; color: var(--brass); }
+      .section-head p { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+      .alt { background: var(--paper-2); }
+
+      .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+      .about-grid p { color: var(--ink-soft); font-size: 1.05rem; margin: 0 0 18px; }
+      .about-grid p strong { color: var(--ink); }
+      .occasions { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+      .occasions li {
+        display: flex; gap: 16px; align-items: baseline;
+        padding: 18px 4px; border-bottom: 1px solid var(--line);
+      }
+      .occasions li:first-child { border-top: 1px solid var(--line); }
+      .occasions .num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.3rem; color: var(--brass); min-width: 2rem; }
+      .occasions b { display: block; font-size: 1.02rem; }
+      .occasions span { color: var(--ink-soft); font-size: 0.95rem; }
+      @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+
+      /* ---------- Directions ---------- */
+      .directions { list-style: none; margin: 0; padding: 0; }
+      .directions li {
+        display: grid; grid-template-columns: 3.5rem 1fr 1.45fr; gap: 12px 28px;
+        align-items: baseline; padding: 28px 4px; border-bottom: 1px solid var(--line);
+      }
+      .directions li:first-child { border-top: 1px solid var(--line); }
+      .directions .num { font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.45rem; color: var(--brass); }
+      .directions h3 { font-size: clamp(1.55rem, 3vw, 1.9rem); margin: 0; }
+      .directions p { color: var(--ink-soft); margin: 0; font-size: 1rem; }
+      .directions p a { color: var(--brass); font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .directions p a:hover { text-decoration: underline; }
+      .directions-note { margin-top: 30px; color: var(--ink-soft); font-size: 1rem; max-width: 46rem; }
+      .directions-note strong { color: var(--ink); }
+      .directions-note a { color: var(--brass); font-weight: 700; text-decoration: none; }
+      .directions-note a:hover { text-decoration: underline; }
+      @media (max-width: 720px) {
+        .directions li { grid-template-columns: 2.6rem 1fr; padding: 22px 2px; }
+        .directions p { grid-column: 2; }
+      }
+
+      /* ---------- Packages ---------- */
+      .packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+      .pack {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 34px 30px; display: flex; flex-direction: column; position: relative;
+      }
+      .pack.featured { background: var(--deep); color: var(--cream-text); border-color: var(--deep); }
+      .pack .tag {
+        position: absolute; top: -14px; left: 30px;
+        background: var(--brass); color: #fff8ec; font-size: 0.78rem; font-weight: 800;
+        letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 999px;
+      }
+      .pack .duration { font-family: "Cormorant Garamond", serif; font-size: 1.9rem; font-weight: 600; margin: 0; }
+      .pack .price { font-family: "Cormorant Garamond", serif; font-size: 3.4rem; font-weight: 600; line-height: 1.1; margin: 8px 0 4px; }
+      .pack .price small { font-size: 1.4rem; color: var(--brass); }
+      .pack .desc { color: var(--ink-soft); margin: 10px 0 22px; font-size: 0.98rem; flex: 1; }
+      .pack.featured .desc { color: rgba(243,239,228,0.78); }
+      .pack .split { border-top: 1px dashed var(--line); padding-top: 16px; margin-bottom: 24px; font-size: 0.94rem; display: grid; gap: 6px; }
+      .pack.featured .split { border-color: rgba(243,239,228,0.3); }
+      .pack .split div { display: flex; justify-content: space-between; gap: 12px; }
+      .pack .split .muted { color: var(--ink-soft); }
+      .pack.featured .split .muted { color: rgba(243,239,228,0.65); }
+      .pack .btn { width: 100%; }
+      .btn-outline { border-color: var(--ink); color: var(--ink); background: transparent; }
+      .btn-outline:hover { background: var(--ink); color: var(--paper); }
+      .packs-note { margin-top: 28px; color: var(--ink-soft); font-size: 0.97rem; text-align: center; }
+      .packs-note strong { color: var(--ink); }
+      @media (max-width: 860px) { .packs { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; } }
+
+      /* ---------- Steps ---------- */
+      .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: step; }
+      .step { padding-top: 22px; border-top: 2px solid var(--line); position: relative; }
+      .step::before {
+        counter-increment: step; content: counter(step, decimal-leading-zero);
+        font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 1.6rem; color: var(--brass);
+        display: block; margin-bottom: 8px;
+      }
+      .step h3 { font-size: 1.45rem; margin: 0 0 8px; }
+      .step p { color: var(--ink-soft); font-size: 0.96rem; margin: 0; }
+      @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+
+      /* ---------- Booking ---------- */
+      .booking-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; align-items: start; }
+      form .field { margin-bottom: 30px; }
+      form legend, form .field-label { font-weight: 800; font-size: 0.98rem; margin-bottom: 12px; display: block; padding: 0; }
+      fieldset { border: 0; margin: 0; padding: 0; }
+      .choice-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .choice { position: relative; }
+      .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+      .choice .box {
+        display: block; border: 1.5px solid var(--line); border-radius: 14px;
+        padding: 16px 14px; text-align: center; background: var(--card); cursor: pointer;
+        transition: border-color 0.15s, background 0.15s;
+      }
+      .choice .box b { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.5rem; line-height: 1.15; }
+      .choice .box span { font-size: 0.9rem; color: var(--ink-soft); font-weight: 700; }
+      .choice input:checked + .box { border-color: var(--brass); background: color-mix(in srgb, var(--brass) 10%, var(--card)); box-shadow: 0 0 0 1px var(--brass) inset; }
+      .choice input:focus-visible + .box { outline: 2px solid var(--brass); outline-offset: 2px; }
+      .time-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .time-row .choice .box { padding: 11px 18px; border-radius: 999px; font-weight: 700; }
+      input[type="date"], input[type="text"], textarea {
+        width: 100%; font: inherit; color: var(--ink);
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 13px 16px;
+      }
+      textarea { min-height: 96px; resize: vertical; }
+      input:focus, textarea:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+      .hint { font-size: 0.88rem; color: var(--ink-soft); margin-top: 8px; }
+      .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } .choice-row { grid-template-columns: 1fr 1fr 1fr; gap: 8px; } }
+      .form-error { display: none; color: var(--error); font-weight: 700; margin: 0 0 16px; }
+      .form-error.show { display: block; }
+
+      .summary {
+        background: var(--deep); color: var(--cream-text); border-radius: var(--radius);
+        padding: 32px 30px; position: sticky; top: 92px;
+      }
+      .summary h3 { font-size: 1.8rem; margin: 0 0 20px; }
+      .summary dl { margin: 0; display: grid; gap: 12px; font-size: 0.98rem; }
+      .summary .row { display: flex; justify-content: space-between; gap: 16px; }
+      .summary dt { color: rgba(243,239,228,0.65); }
+      .summary dd { margin: 0; font-weight: 700; text-align: right; }
+      .summary .divider { border-top: 1px dashed rgba(243,239,228,0.3); margin: 6px 0; }
+      .summary .due dd { color: var(--brass-bright); font-size: 1.15rem; }
+      .summary .note { font-size: 0.88rem; color: rgba(243,239,228,0.65); margin: 20px 0 0; line-height: 1.6; }
+      @media (max-width: 860px) {
+        .booking-grid { grid-template-columns: 1fr; }
+        .summary { position: static; }
+      }
+
+      .result {
+        display: none; margin-top: 34px; background: var(--card);
+        border: 1.5px solid var(--brass); border-radius: var(--radius); padding: 30px;
+      }
+      .result.show { display: block; }
+      .result h3 { font-size: 1.8rem; margin: 0 0 10px; }
+      .result p { color: var(--ink-soft); margin: 0 0 18px; }
+      .result textarea { background: var(--paper); font-size: 0.96rem; }
+      .result-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+      .copied { font-weight: 700; color: var(--brass); display: none; }
+      .copied.show { display: inline; }
+
+      /* ---------- FAQ / footer ---------- */
+      .faq { max-width: 760px; }
+      details { border-bottom: 1px solid var(--line); }
+      details:first-of-type { border-top: 1px solid var(--line); }
+      summary { cursor: pointer; font-weight: 700; padding: 20px 4px; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: "+"; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; color: var(--brass); line-height: 1; }
+      details[open] summary::after { content: "–"; }
+      details p { color: var(--ink-soft); margin: 0 4px 22px; max-width: 40rem; }
+
+      footer { background: var(--deep); color: var(--cream-text); padding: 64px 0 44px; }
+      .footer-grid { display: flex; flex-wrap: wrap; gap: 36px; justify-content: space-between; align-items: flex-start; }
+      footer .serif { font-size: 2.2rem; margin: 0 0 8px; }
+      footer .serif em { color: var(--brass-bright); }
+      footer p { color: rgba(243,239,228,0.7); margin: 0; }
+      footer a.insta {
+        display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700;
+        border: 1px solid rgba(243,239,228,0.35); padding: 13px 24px; border-radius: 999px;
+      }
+      footer a.insta:hover { border-color: var(--brass-bright); color: var(--brass-bright); }
+      .footer-bottom { margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(243,239,228,0.15); font-size: 0.88rem; color: rgba(243,239,228,0.5); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#sakums">Una <span>Bērziņa</span></a>
+        <nav class="nav-links" aria-label="Galvenā navigācija">
+          <a href="#par">Par fotosesiju</a>
+          <a href="#virzieni">Virzieni</a>
+          <a href="#pakas">Pakas un cenas</a>
+          <a href="#ka-notiek">Kā notiek</a>
+          <a href="#jautajumi">Jautājumi</a>
+          <a class="nav-cta" href="#pieraksts">Pierakstīties</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="hero" id="sakums">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="place">Jelgava · Izbrauc pa visu Zemgali</p>
+          <h1>Portreti, kuros esi <em>tu pati</em> — bez steigas un pozēšanas stresa.</h1>
+          <p class="lead">
+            Esmu Una Bērziņa, fotogrāfe no Jelgavas. Individuālā fotosesija ir laiks tikai tev:
+            mierīga gaisotne, dabiskas emocijas un kadri, kuros izskaties tā, kā jūties vislabāk.
+            Fotografēju arī kāzas, pārus, ģimenes un citus dzīves mirkļus visā Zemgalē.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-brass" href="#pieraksts">Pierakstīties uz fotosesiju</a>
+            <a class="btn btn-ghost" href="#pakas">Skatīt pakas un cenas</a>
+          </div>
+          <p class="hero-note">Rezervācija ar <strong>30&nbsp;€ drošības naudu</strong>, kas tiek ieskaitīta fotosesijas cenā.</p>
+        </div>
+        <figure class="hero-art" style="margin:0">
+          <svg class="aperture" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+            <circle cx="100" cy="100" r="96" stroke="rgba(210,154,82,0.5)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="78" stroke="rgba(243,239,228,0.25)" stroke-width="1"/>
+            <g stroke="rgba(210,154,82,0.75)" stroke-width="1.5">
+              <path d="M100 22 L142 78"/><path d="M168 61 L128 122"/><path d="M168 139 L100 156"/>
+              <path d="M100 178 L58 122"/><path d="M32 139 L72 78"/><path d="M32 61 L100 44"/>
+            </g>
+            <polygon points="100,44 142,78 128,122 100,156 58,122 72,78" stroke="rgba(243,239,228,0.35)" fill="none"/>
+          </svg>
+          <span class="monogram" aria-hidden="true">UB</span>
+          <figcaption>Una Bērziņa · Fotogrāfija</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <main>
+      <section id="par">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Kas ir <em>individuālā</em> fotosesija?</h2>
+            <p>Viens cilvēks, viena kamera un laiks, kas pieder tikai tev. Nav jāprot pozēt — es palīdzēšu ar stāju, skatienu un noskaņu, lai kadri sanāktu dzīvi un patiesi.</p>
+          </div>
+          <div class="about-grid">
+            <div>
+              <p>Mana bāze ir <strong>Jelgavā</strong>, bet izbraucu <strong>pa visu Zemgali</strong> — vietu izvēlamies kopā pēc tavas noskaņas: pilsētas ielas, parks, upes krasts vai kāda cita tev tuva vieta. Pirms fotosesijas saskaņojam tērpu, krāsas un to, kādu sajūtu vēlies redzēt bildēs.</p>
+              <p>Pierakstīties ir vienkārši: izvēlies paku un vēlamo laiku zemāk, nosūti pieprasījumu un apmaksā <strong>30&nbsp;€ drošības naudu</strong> — tā rezervē tavu laiku un tiek ieskaitīta kopējā cenā.</p>
+            </div>
+            <ul class="occasions">
+              <li><span class="num">01</span><div><b>Portreti sev</b><span>Dzimšanas diena, jauns dzīves posms vai vienkārši — jo gribas skaistas bildes.</span></div></li>
+              <li><span class="num">02</span><div><b>Personīgais zīmols</b><span>Profesionāli kadri darbam, uzņēmējdarbībai un sociālajiem tīkliem.</span></div></li>
+              <li><span class="num">03</span><div><b>Saturs sociālajiem tīkliem</b><span>Daudzveidīgi kadri Instagram un citām platformām vienā fotosesijā.</span></div></li>
+              <li><span class="num">04</span><div><b>Dāvana</b><span>Fotosesija kā pārsteigums tuvam cilvēkam — pieraksties viņa vietā.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="virzieni" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Fotografēšanas <em>virzieni</em></h2>
+            <p>No kāzu dienas līdz bērnu smiekliem — Una fotografē dzīves svarīgākos mirkļus. Bāze ir Jelgavā, bet viņa izbrauc pa visu Zemgali, tāpēc fotosesija var notikt vietā, kas ir īpaša tieši tev.</p>
+          </div>
+          <ul class="directions">
+            <li>
+              <span class="num">01</span>
+              <h3>Kāzas</h3>
+              <p>Jūsu dienas stāsts no gatavošanās līdz svinībām: patiesas emocijas, skaistas detaļas un mirkļi, kurus svinību steigā paši nepamanāt. Fotografēju diskrēti, lai diena ritētu dabiski un jūs varētu to vienkārši izbaudīt.</p>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <h3>Pāru fotosesijas</h3>
+              <p>Mīlestības stāsts diviem — saderināšanās, kāzu gadadiena vai vienkārši skaists laiks kopā. Mierīga pastaiga izvēlētajā vietā un kadri, kuros redzama jūsu savstarpējā saikne, nevis iestudētas pozas.</p>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <h3>Gaidību fotosesijas</h3>
+              <p>Maigi portreti topošajai māmiņai — viens no skaistākajiem dzīves posmiem, iemūžināts mierīgā un sirsnīgā gaisotnē. Var fotografēties arī kopā ar partneri vai visu ģimeni.</p>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <h3>Ģimenes fotosesijas</h3>
+              <p>Kopābūšanas mirkļi visai ģimenei — smiekli, apskāvieni un patiesas emocijas bez stingras pozēšanas. Skaista arī kā dāvana vecākiem vai vecvecākiem.</p>
+            </li>
+            <li>
+              <span class="num">05</span>
+              <h3>Individuālās fotosesijas</h3>
+              <p>Laiks tikai tev: portreti sev, personīgajam zīmolam vai sociālajiem tīkliem. Šim virzienam pakas, cenas un pieraksts ir tieši šajā lapā. <a href="#pakas">Skatīt pakas →</a></p>
+            </li>
+            <li>
+              <span class="num">06</span>
+              <h3>Kristības</h3>
+              <p>Svinīgs un gaišs notikums ģimenes lokā. Iemūžinu pašu ceremoniju un sirsnīgos kopbildes mirkļus ar tuvākajiem, lai šī diena paliktu atmiņā arī bildēs.</p>
+            </li>
+            <li>
+              <span class="num">07</span>
+              <h3>Bērnu fotosesijas</h3>
+              <p>Rotaļīga un nepiespiesta fotografēšana, kur bērns var būt viņš pats. Pacietīgi gaidu īstos mirkļus — smaidus, zinātkāri un raksturu —, nevis lieku sēdēt mierā kameras priekšā.</p>
+            </li>
+          </ul>
+          <p class="directions-note">Par <strong>kāzām, kristībām un pārējiem virzieniem</strong> raksti Unai Instagram <a href="https://www.instagram.com/fotografe.unaberzina/" target="_blank" rel="noopener">@fotografe.unaberzina</a> — vienosieties par datumu, vietu jebkur Zemgalē un cenu. Individuālajai fotosesijai vari pierakstīties uzreiz zemāk.</p>
+        </div>
+      </section>
+
+      <section id="pakas">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Pakas un <em>cenas</em></h2>
+            <p>Individuālās fotosesijas trīs ilgumi — no ātras portretu sesijas līdz mierīgai divu stundu fotosesijai. Visām pakām rezervācijas drošības nauda ir 30&nbsp;€.</p>
+          </div>
+          <div class="packs">
+            <article class="pack">
+              <p class="duration">30 minūtes</p>
+              <p class="price">70&nbsp;<small>€</small></p>
+              <p class="desc">Īsa un koncentrēta sesija vienā vietā. Piemērota, ja vajadzīgi daži labi portreti bez liekas gaidīšanas.</p>
+              <div class="split">
+                <div><span class="muted">Drošības nauda pierakstoties</span><b>30&nbsp;€</b></div>
+                <div><span class="muted">Atlikums</span><b>40&nbsp;€</b></div>
+              </div>
+              <button class="btn btn-outline" type="button" data-pick="30">Izvēlēties 30 min</button>
+            </article>
+            <article class="pack featured">
+              <span class="tag">Ieteicamā</span>
+              <p class="duration">1 stunda</p>
+              <p class="price">100&nbsp;<small>€</small></p>
+              <p class="desc">Zelta vidusceļš: pietiek laika iejusties, pamainīt noskaņu un iegūt daudzveidīgus kadrus vienā fotosesijā.</p>
+              <div class="split">
+                <div><span class="muted">Drošības nauda pierakstoties</span><b>30&nbsp;€</b></div>
+                <div><span class="muted">Atlikums</span><b>70&nbsp;€</b></div>
+              </div>
+              <button class="btn btn-brass" type="button" data-pick="60">Izvēlēties 1 h</button>
+            </article>
+            <article class="pack">
+              <p class="duration">2 stundas</p>
+              <p class="price">200&nbsp;<small>€</small></p>
+              <p class="desc">Mierīgs temps bez steigas: vairāk laika dažādām vietām Jelgavā, tērpu maiņai un radošām idejām.</p>
+              <div class="split">
+                <div><span class="muted">Drošības nauda pierakstoties</span><b>30&nbsp;€</b></div>
+                <div><span class="muted">Atlikums</span><b>170&nbsp;€</b></div>
+              </div>
+              <button class="btn btn-outline" type="button" data-pick="120">Izvēlēties 2 h</button>
+            </article>
+          </div>
+          <p class="packs-note">Drošības nauda <strong>nav papildu maksa</strong> — tā tiek ieskaitīta kopējā cenā. Atlikušo summu apmaksā, kā vienojamies pirms fotosesijas.</p>
+        </div>
+      </section>
+
+      <section id="ka-notiek" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Kā notiek <em>pieraksts</em></h2>
+            <p>No pirmās ziņas līdz fotosesijas dienai — četri vienkārši soļi.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3>Izvēlies paku un laiku</h3>
+              <p>Aizpildi pieraksta formu zemāk: paka, datums un vēlamais laiks.</p>
+            </div>
+            <div class="step">
+              <h3>Nosūti pieprasījumu</h3>
+              <p>Forma sagatavos ziņu — nosūti to Unai Instagram <b>@fotografe.unaberzina</b>.</p>
+            </div>
+            <div class="step">
+              <h3>Apmaksā drošības naudu</h3>
+              <p>Una apstiprinās laiku un nosūtīs apmaksas informāciju. <b>30&nbsp;€</b> rezervē tavu laiku un ieskaitās cenā.</p>
+            </div>
+            <div class="step">
+              <h3>Fotosesijas diena</h3>
+              <p>Tiekamies saskaņotajā vietā Jelgavā vai citur Zemgalē un fotografējamies mierīgā, draudzīgā gaisotnē.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="pieraksts">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Pieraksties uz <em>fotosesiju</em></h2>
+            <p>Izvēlies paku, datumu un laiku. Pēc tam nosūti sagatavoto ziņu Unai Instagram — viņa apstiprinās laiku un nosūtīs drošības naudas apmaksas informāciju.</p>
+          </div>
+          <div class="booking-grid">
+            <form id="booking-form" novalidate>
+              <div class="field">
+                <fieldset>
+                  <legend>1. Fotosesijas paka</legend>
+                  <div class="choice-row" id="pack-choices">
+                    <label class="choice">
+                      <input type="radio" name="pack" value="30" />
+                      <span class="box"><b>30 min</b><span>70&nbsp;€</span></span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="pack" value="60" checked />
+                      <span class="box"><b>1 h</b><span>100&nbsp;€</span></span>
+                    </label>
+                    <label class="choice">
+                      <input type="radio" name="pack" value="120" />
+                      <span class="box"><b>2 h</b><span>200&nbsp;€</span></span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="date">2. Vēlamais datums</label>
+                <input type="date" id="date" name="date" required />
+                <p class="hint">Ja datums būs aizņemts, Una piedāvās tuvākos brīvos laikus.</p>
+              </div>
+
+              <div class="field">
+                <fieldset>
+                  <legend>3. Vēlamais laiks</legend>
+                  <div class="time-row" id="time-choices">
+                    <label class="choice"><input type="radio" name="time" value="10:00" /><span class="box">10:00</span></label>
+                    <label class="choice"><input type="radio" name="time" value="12:00" /><span class="box">12:00</span></label>
+                    <label class="choice"><input type="radio" name="time" value="14:00" checked /><span class="box">14:00</span></label>
+                    <label class="choice"><input type="radio" name="time" value="16:00" /><span class="box">16:00</span></label>
+                    <label class="choice"><input type="radio" name="time" value="18:00" /><span class="box">18:00</span></label>
+                    <label class="choice"><input type="radio" name="time" value="Cits laiks" /><span class="box">Cits laiks</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="two-col">
+                <div class="field">
+                  <label class="field-label" for="name">4. Tavs vārds</label>
+                  <input type="text" id="name" name="name" autocomplete="name" placeholder="Piemēram, Anna" required />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="contact">Kontakts atbildei</label>
+                  <input type="text" id="contact" name="contact" placeholder="Instagram, telefons vai e-pasts" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="notes">Vēlmes un idejas <span style="font-weight:500;color:var(--ink-soft)">(nav obligāti)</span></label>
+                <textarea id="notes" name="notes" placeholder="Piemēram: gribu portretus pie Lielupes, mierīgā noskaņā…"></textarea>
+              </div>
+
+              <p class="form-error" id="form-error" role="alert"></p>
+              <button class="btn btn-brass" type="submit" style="width:100%;padding:17px 28px;font-size:1.05rem">Sagatavot pieraksta ziņu</button>
+              <p class="hint" style="text-align:center;margin-top:14px">Laiks tiek rezervēts pēc 30&nbsp;€ drošības naudas apmaksas.</p>
+            </form>
+
+            <aside class="summary" aria-live="polite">
+              <h3>Tava rezervācija</h3>
+              <dl>
+                <div class="row"><dt>Paka</dt><dd id="sum-pack">1 h — individuālā fotosesija</dd></div>
+                <div class="row"><dt>Datums</dt><dd id="sum-date">Nav izvēlēts</dd></div>
+                <div class="row"><dt>Laiks</dt><dd id="sum-time">14:00</dd></div>
+                <div class="row"><dt>Vieta</dt><dd>Jelgava / Zemgale</dd></div>
+                <div class="divider"></div>
+                <div class="row"><dt>Kopā</dt><dd id="sum-total">100&nbsp;€</dd></div>
+                <div class="row due"><dt>Drošības nauda tagad</dt><dd>30&nbsp;€</dd></div>
+                <div class="row"><dt>Atlikums vēlāk</dt><dd id="sum-rest">70&nbsp;€</dd></div>
+              </dl>
+              <p class="note">Drošības nauda tiek ieskaitīta kopējā cenā. Apmaksas informāciju Una nosūtīs Instagram pēc laika apstiprināšanas.</p>
+            </aside>
+          </div>
+
+          <div class="result" id="result">
+            <h3>Gandrīz gatavs!</h3>
+            <p>Nokopē šo ziņu un nosūti to Unai Instagram <b>@fotografe.unaberzina</b>. Viņa apstiprinās laiku un nosūtīs 30&nbsp;€ drošības naudas apmaksas informāciju.</p>
+            <textarea id="message" readonly rows="8" aria-label="Sagatavotā pieraksta ziņa"></textarea>
+            <div class="result-actions">
+              <button class="btn btn-brass" type="button" id="copy-btn">Kopēt ziņu</button>
+              <a class="btn btn-outline" href="https://www.instagram.com/fotografe.unaberzina/" target="_blank" rel="noopener">Atvērt Instagram</a>
+              <span class="copied" id="copied">Ziņa nokopēta ✓</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="jautajumi" class="alt">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Biežākie <em>jautājumi</em></h2>
+          </div>
+          <div class="faq">
+            <details>
+              <summary>Kas ir drošības nauda un kā to samaksāt?</summary>
+              <p>Drošības nauda ir 30&nbsp;€, kas rezervē tavu izvēlēto laiku. Tā nav papildu maksa — summa tiek ieskaitīta fotosesijas cenā, un vēlāk atliek samaksāt tikai atlikumu. Pēc pieraksta pieprasījuma Una Instagram nosūtīs apmaksas informāciju.</p>
+            </details>
+            <details>
+              <summary>Kur notiek fotosesija?</summary>
+              <p>Unas bāze ir Jelgavā, bet viņa izbrauc pa visu Zemgali. Konkrētu vietu izvēlamies kopā, ņemot vērā tavu ieceri un gaismu izvēlētajā laikā.</p>
+            </details>
+            <details>
+              <summary>Es nemāku pozēt. Vai tā ir problēma?</summary>
+              <p>Nemaz. Lielākā daļa cilvēku kameras priekšā sākumā jūtas nedroši — fotosesijas laikā es palīdzēšu ar pozām un kustībām, lai kadri izskatītos dabiski.</p>
+            </details>
+            <details>
+              <summary>Ko ņemt līdzi uz fotosesiju?</summary>
+              <p>Tērpu, kurā jūties labi un brīvi. Ja izvēlies garāku paku, vari paņemt arī otru tērpu daudzveidīgākiem kadriem. Par detaļām vienosimies pirms fotosesijas.</p>
+            </details>
+            <details>
+              <summary>Vai var mainīt rezervēto laiku?</summary>
+              <p>Ja plāni mainās, uzraksti Unai Instagram pēc iespējas laicīgāk — kopā atradīsim citu piemērotu laiku.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <p class="serif">Una <em>Bērziņa</em></p>
+            <p>Kāzas · Pāri · Gaidības · Ģimenes · Individuālās · Kristības · Bērni<br />Jelgava un visa Zemgale</p>
+          </div>
+          <a class="insta" href="https://www.instagram.com/fotografe.unaberzina/" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/>
+            </svg>
+            @fotografe.unaberzina
+          </a>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="year"></span> Una Bērziņa Fotogrāfija</span>
+          <span>30 min — 70&nbsp;€ · 1 h — 100&nbsp;€ · 2 h — 200&nbsp;€</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var PACKS = {
+          "30": { label: "30 min — individuālā fotosesija", short: "30 minūtes", price: 70 },
+          "60": { label: "1 h — individuālā fotosesija", short: "1 stunda", price: 100 },
+          "120": { label: "2 h — individuālā fotosesija", short: "2 stundas", price: 200 }
+        };
+        var DEPOSIT = 30;
+        var form = document.getElementById("booking-form");
+        var dateInput = document.getElementById("date");
+        var errorEl = document.getElementById("form-error");
+        var resultEl = document.getElementById("result");
+        var messageEl = document.getElementById("message");
+
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        var today = new Date();
+        var iso = today.getFullYear() + "-" +
+          String(today.getMonth() + 1).padStart(2, "0") + "-" +
+          String(today.getDate()).padStart(2, "0");
+        dateInput.min = iso;
+
+        function selected(name) {
+          var el = form.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+        function formatDate(value) {
+          if (!value) return "";
+          var parts = value.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return new Intl.DateTimeFormat("lv-LV", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+          }).format(d);
+        }
+        function updateSummary() {
+          var pack = PACKS[selected("pack")] || PACKS["60"];
+          document.getElementById("sum-pack").textContent = pack.label;
+          document.getElementById("sum-date").textContent = dateInput.value ? formatDate(dateInput.value) : "Nav izvēlēts";
+          document.getElementById("sum-time").textContent = selected("time") || "—";
+          document.getElementById("sum-total").innerHTML = pack.price + "&nbsp;€";
+          document.getElementById("sum-rest").innerHTML = (pack.price - DEPOSIT) + "&nbsp;€";
+        }
+        form.addEventListener("change", updateSummary);
+        dateInput.addEventListener("input", updateSummary);
+        updateSummary();
+
+        document.querySelectorAll("[data-pick]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var radio = form.querySelector('input[name="pack"][value="' + btn.getAttribute("data-pick") + '"]');
+            if (radio) { radio.checked = true; updateSummary(); }
+            document.getElementById("pieraksts").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var name = document.getElementById("name").value.trim();
+          var contact = document.getElementById("contact").value.trim();
+          var notes = document.getElementById("notes").value.trim();
+          var pack = PACKS[selected("pack")] || PACKS["60"];
+          var time = selected("time");
+
+          var missing = [];
+          if (!dateInput.value) missing.push("datumu");
+          if (!name) missing.push("vārdu");
+          if (!contact) missing.push("kontaktu atbildei");
+          if (missing.length) {
+            errorEl.textContent = "Lūdzu, norādi: " + missing.join(", ") + ".";
+            errorEl.classList.add("show");
+            resultEl.classList.remove("show");
+            return;
+          }
+          errorEl.classList.remove("show");
+
+          var lines = [
+            "Sveika, Una! Vēlos pierakstīties uz individuālo fotosesiju.",
+            "",
+            "Paka: " + pack.short + " (" + pack.price + " €)",
+            "Datums: " + formatDate(dateInput.value),
+            "Vēlamais laiks: " + time,
+            "Vārds: " + name,
+            "Kontakts: " + contact
+          ];
+          if (notes) lines.push("Vēlmes: " + notes);
+          lines.push("", "Saprotu, ka laiks tiek rezervēts pēc 30 € drošības naudas apmaksas. Lūdzu, apstiprini laiku un nosūti apmaksas informāciju. Paldies!");
+          messageEl.value = lines.join("\n");
+          document.getElementById("copied").classList.remove("show");
+          resultEl.classList.add("show");
+          resultEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+
+        document.getElementById("copy-btn").addEventListener("click", function () {
+          function done() { document.getElementById("copied").classList.add("show"); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(messageEl.value).then(done, function () {
+              messageEl.select(); document.execCommand("copy"); done();
+            });
+          } else {
+            messageEl.select(); document.execCommand("copy"); done();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
